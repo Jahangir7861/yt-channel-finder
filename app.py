@@ -329,15 +329,31 @@ if st.session_state.is_running:
         
         return all_channels
     
-    # Run async search
+    # Run async search with proper event loop handling for Windows
     try:
-        results = asyncio.run(run_search())
+        # Create new event loop with proper policy
+        if sys.platform == 'win32':
+            # On Windows, create a new event loop with SelectorEventLoop
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+            try:
+                results = loop.run_until_complete(run_search())
+            finally:
+                loop.close()
+        else:
+            # On other platforms, use asyncio.run normally
+            results = asyncio.run(run_search())
+            
         st.session_state.is_running = False
         st.success(f"✅ Search complete! Found {len(results)} qualifying channels.")
         st.rerun()
     except Exception as e:
         st.error(f"❌ Error during search: {e}")
+        import traceback
+        st.code(traceback.format_exc(), language="python")
         st.session_state.is_running = False
+
 
 
 # Display results
