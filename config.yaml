@@ -1,0 +1,33 @@
+# YouTube Channel Finder Configuration
+
+# Scraping Settings
+headless_mode: true
+max_channels_per_category: 50
+max_videos_to_analyze: 20
+search_results_per_keyword: 30
+output_directory: "./results"
+
+# Delays (seconds) - to avoid detection
+search_delay: 2
+channel_page_delay: 3
+scroll_delay: 1
+page_load_timeout: 30
+
+# Channel Filters
+filters:
+  min_subscribers: 500
+  max_subscribers: 200000
+  min_view_rate_percent: 5
+  min_affiliate_percentage: 70
+  max_fiverr_mentions_percent: 30
+  min_videos_count: 10
+  min_channel_age_months: 3
+  min_avg_video_duration_minutes: 5
+
+# Scoring Weights (must sum to 1.0)
+scoring_weights:
+  affiliate_percentage: 0.40
+  engagement_rate: 0.20
+  upload_frequency: 0.15
+  subscriber_range: 0.15
+  content_quality: 0.10
